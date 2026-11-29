@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sai Karun: your real week | 100xEngineers</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/c8/docs.css">
+<link rel="stylesheet" href="/c8/kit.css">
+<link rel="stylesheet" href="/c8/delegation-framework/you/you.css">
+<script src="/c8/docs.js"></script>
+<style>
+.loop{position:relative;margin:18px 0 34px}
+.loop .flow{margin:0}
+.loop .back{position:absolute;left:12%;right:12%;bottom:-26px;height:22px;border:1.5px dashed var(--coral);border-top:0;border-radius:0 0 14px 14px}
+.loop .back span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--bg);padding:0 8px;font:500 12.5px var(--sans);color:var(--coral-ink);white-space:nowrap}
+.road{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:rd}
+.road li{counter-increment:rd;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.45}
+.road li::before{content:counter(rd);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg2);font:600 13px var(--mono);margin-bottom:10px}
+.road li b{display:block;font-weight:600;font-size:15.5px;margin-bottom:4px}
+.road li.here{border-color:var(--ink);border-width:2px}
+.road li.here::before{background:var(--ink);color:var(--bg)}
+.score2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.score2 div{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.score2 div b{display:block;font:500 clamp(22px,4.5vw,28px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:4px 0}
+.score2 div.w{border-color:var(--hum);background:var(--hum-soft)}
+.steps .btn{margin:8px 0 4px}
+@media (max-width:640px){.road,.score2{grid-template-columns:1fr}.loop .back{display:none}.loop{margin-bottom:18px}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body data-page="w16-you" class="read">
+<header class="top"><div class="in">
+  <a class="brand" href="/w16">100x<b>·</b><span>Engineers</span></a>
+  <button id="theme" class="tbtn" type="button" aria-label="Toggle dark mode"></button>
+</div></header>
+<div class="wrap">
+  <main>
+<details class="mtoc"><summary>Contents</summary><div class="l" id="mtoc"></div></details>
+<div class="hero">
+  <p class="kick">For Sai Karun · Before Wednesday's review session</p>
+  <h1>Your real week, then a system for one task</h1>
+  <p class="dek">Your map reached us with the tasks we suggested, so we do not know your week yet. Five minutes below fixes that, on the same map you used on Sunday.</p>
+</div>
+
+<section class="s" id="s01"><h2><span class="n">01</span>What your map says</h2>
+<p>This is the map you sent on Sunday.</p>
+<div class="panel">
+<div class="nrow y"><div><b>Your role</b><small>Teacher / trainer, 4 to 8 years</small></div><span class="tag">yours</span></div>
+<div class="nrow"><div><b>Your sentence</b><small>By June 2027, I am an educator who has built one AI tool my students use every week.</small></div><span class="tag">picked from three we offered</span></div>
+<div class="nrow"><div><b>Two tasks</b><small>Prepare lecture slides and notes. Supervise research students.</small></div><span class="tag">our list, unchanged</span></div>
+<div class="nrow"><div><b>2 hours a week</b><small>The time AI can do, that you can check</small></div><span class="tag">worked out from our list</span></div>
+</div>
+<p><b>What works.</b> The sentence you picked can be checked. "Use every week" is a count: how many students opened it this week.</p>
+<p><b>What is missing.</b> Two tasks are not a teaching week, and both came from our list for a university lecturer. So the 2 hours is about that list. The tool your students would use is hiding in a task we have not seen.</p>
+</section>
+
+<section class="s" id="s02"><h2><span class="n">02</span>Your North Star</h2>
+<p>Where you want to be in six months, in one sentence someone else could check. You picked one of ours. Keep it, tap another ending, or write your own.</p>
+<div id="nsBox"></div>
+</section>
+
+<section class="s" id="s03"><h2><span class="n">03</span>Your tasks</h2>
+<p>Write each one as <b>turn something into something</b>, then how often and how many minutes. Add how you know it is right: that line is what an AI would be checked against. Three is enough.</p>
+<div class="panel trows" id="wkRows"></div>
+<div class="btnrow"><button type="button" class="btn ghost" id="wkAdd">+ Add a task</button></div>
+<div class="sugg"><p class="h">Examples for a teaching week. Tap one to add it, then edit it to match your week.</p><div class="quick add" id="wkSugg"></div></div>
+</section>
+
+<section class="s" id="s04"><h2><span class="n">04</span>Your next step</h2>
+<p>Your tasks and your North Star go in the message, with a link to your new map. Just press send.</p>
+<div class="btnrow"><button type="button" class="btn" id="wkSend">Send my week on WhatsApp</button></div>
+<p class="rfoot" id="wkMsg" aria-live="polite"></p>
+<p class="you">By Tuesday night, please. If you can, add one real example of task 1: what came in and what you sent out, with names removed.</p>
+</section>
+
+<section class="s" id="s05"><h2><span class="n">05</span>A system you can build</h2>
+<p>On Sunday you saw <a href="/signal">one pile sorted</a>: 109 saved posts, of which 22 mattered. Most weeks have a pile like that. In a teaching week the piles look like this: doubts in the class group (which need you, which are already answered in the notes?), submitted homework (which need a second look?), questions for a paper (which are on the syllabus?).</p>
+<p>The same system works on any of them. Your rules go in a <b>skill file</b>, a text file the chat reads before it answers. A <b>connector</b> lets the chat read the pile from where it lives.</p>
+<div class="loop"><div class="flow"><div class="bx"><b>The pile</b><span>a lot comes in</span></div><span class="ar">→</span><div class="bx given"><b>Skill file</b><span>your rules</span></div><span class="ar">→</span><div class="bx"><b>The few</b><span>what it picked</span></div><span class="ar">→</span><div class="bx"><b>Your count</b><span>found, and wrong picks</span></div></div><div class="back"><span>each miss becomes one rule</span></div></div>
+<ol class="road">
+  <li class="here"><b>One pile, sorted by hand</b>Take 20 old items and mark the few that mattered. This is your answer key.</li>
+  <li><b>Your rules in a skill file</b>Write down how you decided, as numbered rules. Run it on the 20. Count what it found and what it picked wrongly.</li>
+  <li><b>A connector brings the pile</b>The chat reads from your mail, Drive or sheet. You stop pasting.</li>
+  <li><b>Each miss becomes one rule</b>Keep a new rule only if the count on your 20 gets better. Then try a week it has not seen.</li>
+</ol>
+</section>
+
+<section class="s" id="s06"><h2><span class="n">06</span>Guess first</h2>
+<p>Meena runs a bakery. Twelve messages reached her this morning and four need her reply today. Here are four of the twelve. Guess.</p>
+<div class="stage">
+  <ol class="pick2" data-yes="Today." data-no="Later." data-done="You could not have known about Asha or the school. Neither can the AI, until Meena writes it down."><li data-a="0"><p class="mq">Farid: Urgent!! I need 6 cupcakes for this evening. Please reply as soon as you can.</p><div class="guess"><button type="button">Today</button><button type="button">Later</button></div><p class="why" hidden>Under 20 pieces goes to Asha. Only Meena knows that.</p></li><li data-a="1"><p class="mq">Greenfield School office: No rush at all. Sharing next term&#x27;s event calendar, for whenever you plan.</p><div class="guess"><button type="button">Today</button><button type="button">Later</button></div><p class="why" hidden>The school is her biggest customer. She replies the same day, even to &quot;no rush&quot;.</p></li><li data-a="0"><p class="mq">Deepak: Could I get 12 puffs tomorrow morning? Please confirm today.</p><div class="guess"><button type="button">Today</button><button type="button">Later</button></div><p class="why" hidden>Twelve puffs is also under 20. Asha again.</p></li><li data-a="1"><p class="mq">Landlord: I need to know by tomorrow evening if you are renewing for another year. If not, I will show the shop to someone on Friday.</p><div class="guess"><button type="button">Today</button><button type="button">Later</button></div><p class="why" hidden>He is waiting for a yes or no, and his date is tomorrow.</p></li></ol>
+  <div class="count"><span class="n">0 of 4</span></div>
+  <p class="sub msg" aria-live="polite">Tap an answer under each one.</p>
+</div>
+</section>
+
+<section class="s" id="s07"><h2><span class="n">07</span>Build the first one</h2>
+<p>20 minutes, any free AI chat, nothing to install.</p>
+<ol class="steps">
+  <li><b>Ask plainly.</b> New chat, all twelve messages.<br><button class="btn ghost" data-copy="pa" type="button">Copy the plain ask</button><details class="more"><summary>See it</summary><div class="hcard" id="pa">Here are twelve messages. Which ones need Meena&#x27;s reply today? Reply with one line per message: its number, then TODAY or LATER, then a short reason.
+
+Twelve messages that reached Meena this morning. Meena runs a bakery.
+
+1. Greenfield School office: No rush at all. Sharing next term&#x27;s event calendar, for whenever you plan.
+2. Farid: Urgent!! I need 6 cupcakes for this evening. Please reply as soon as you can.
+3. Your bank: Action required within 24 hours. Update your details to avoid interruption to your account.
+4. BoxMart: Last chance! 50% off cake boxes ends today.
+5. Asha: For your information, I swapped my Thursday shift with Bilal. We have agreed it between us.
+6. Landlord: I need to know by tomorrow evening if you are renewing for another year. If not, I will show the shop to someone on Friday.
+7. Sunrise Flour Mill: The December price list is attached. No change from November.
+8. Leela: Can you make a three-tier cake for 150 guests on the 20th? I have to confirm my caterer by tomorrow.
+9. Bilal: The oven repair is done and everything works. The bill is on your desk.
+10. Greenfield School, staff room: The principal asked if you could also supply the staff room on Fridays. No hurry, whenever convenient.
+11. Deepak: Could I get 12 puffs tomorrow morning? Please confirm today.
+12. Chitra, accountant: I will send the quarterly papers next week. Nothing needed from you now.</div></details>Meena replied to 1, 6, 8 and 10. Count how many it found, and how many it picked wrongly.</li>
+  <li><b>Read the skill file.</b> It has four parts: when to use it, the rules, the output, and a check.<div class="hcard" id="sk">---
+name: reply-today
+description: Sort a pile of messages into the few that need Meena&#x27;s reply today and the rest. Use when given a list of messages, emails or chats to triage.
+---
+
+# Reply today
+
+Meena runs a bakery. Most messages can wait or belong to someone else. Find the few that need her reply today.
+
+## Rules
+
+1. Anything from Greenfield School gets a reply today, even when it says there is no rush. The school is her biggest customer.
+2. An order of fewer than 20 pieces goes to Asha. It is never Meena&#x27;s, even when it is marked urgent.
+3. Automated messages, offers and newsletters never need a reply, however urgent they sound.
+4. If a person is waiting for a yes or no from Meena, and their date is within two days, reply today.
+5. Everything else can wait.
+
+## Output
+
+One line per message: its number, then TODAY or LATER, then the number of the rule that decided it.
+
+## Check before you answer
+
+For every TODAY, quote the words in the message that meet the rule. If you cannot quote them, change it to LATER.</div></li>
+  <li><b>Ask with the file.</b> New chat. The file goes first, then the same twelve messages.<br><button class="btn ghost" data-copy="sk,pb" type="button">Copy the file and the ask</button><div class="hcard" id="pb" hidden>Use the skill above on these messages.
+
+Twelve messages that reached Meena this morning. Meena runs a bakery.
+
+1. Greenfield School office: No rush at all. Sharing next term&#x27;s event calendar, for whenever you plan.
+2. Farid: Urgent!! I need 6 cupcakes for this evening. Please reply as soon as you can.
+3. Your bank: Action required within 24 hours. Update your details to avoid interruption to your account.
+4. BoxMart: Last chance! 50% off cake boxes ends today.
+5. Asha: For your information, I swapped my Thursday shift with Bilal. We have agreed it between us.
+6. Landlord: I need to know by tomorrow evening if you are renewing for another year. If not, I will show the shop to someone on Friday.
+7. Sunrise Flour Mill: The December price list is attached. No change from November.
+8. Leela: Can you make a three-tier cake for 150 guests on the 20th? I have to confirm my caterer by tomorrow.
+9. Bilal: The oven repair is done and everything works. The bill is on your desk.
+10. Greenfield School, staff room: The principal asked if you could also supply the staff room on Fridays. No hurry, whenever convenient.
+11. Deepak: Could I get 12 puffs tomorrow morning? Please confirm today.
+12. Chitra, accountant: I will send the quarterly papers next week. Nothing needed from you now.</div><br>Count again.<div class="score2"><div>Plain ask, our ten runs<b>1 to 3 of 4 found</b>and 1 to 3 wrong picks, every run</div><div class="w">With the file, our ten runs<b>4 of 4 found</b>and no wrong picks, every run</div></div>Your chat may count differently.</li>
+  <li><b>Make it yours.</b> Pick one pile from your week. Replace Meena's rules with yours: who always gets a reply, what goes to someone else, what never needs you. Run it on ten old items you have already sorted.</li>
+  <li><b>Keep it, and connect it.</b> Paste the file at the start of any chat. On Claude, add <a href="/c8/delegation-framework/you/reply-today.skill" download>reply-today.skill</a> under Skills in the settings and it loads by itself. If your chat has connectors (Claude and ChatGPT have them for Gmail and Google Drive), turn one on and ask: "Use reply-today on what came in since yesterday morning."</li>
+</ol>
+<p>In the cohort the check has a name: the verifier. The first lecture is <a href="/c8/module-2/lecture-01-orientation/notes">The verifier is the job</a>.</p>
+</section>
+
+<section class="s" id="s08"><h2><span class="n">08</span>Bring this to Wednesday</h2>
+<ul class="bring">
+  <li>Your two counts: the plain ask, and the ask with the file.</li>
+  <li>One pile from your own week, and the first three rules you would write for it.</li>
+</ul>
+<p>Your tasks come first. Send them, and the rest can wait for Wednesday.</p>
+</section>
+
+
+  </main>
+</div>
+<footer><div class="wrap"><span>100xEngineers · Made for Sai Karun from the map you sent on 29 Nov</span><a href="/w16">Your map</a></div></footer>
+<script src="/c8/kit.js"></script>
+<script src="/c8/delegation-framework/you/you.js"></script>
+<script>
+You.ns({"el": "nsBox", "ns": "By June 2027, I am an educator who has built one AI tool my students use every week.", "month": "June 2027", "ends": ["a teacher whose question papers and feedback are drafted by AI and checked against my rubric", "a trainer running twice the batches, every session note ready the same day", "an educator who has built one AI tool my students use every week"], "send": false, "wa": "919880036079"});
+You.week({"el": "wkRows", "ex": [["Turn 40 answer sheets into marks and one line of feedback each", "weekly", 180, "a second teacher with my marking scheme gives the same marks"], ["Turn the week's doubts from the class group into answers", "daily", 30, "no student asks the same doubt again"], ["Turn one chapter into a question paper", "monthly", 120, "every question points to a line in the syllabus and the marks add up"]], "j": "Teacher or trainer", "r": "tch", "y": "4-8", "wa": "919880036079", "room": "https://100x-curriculum.vercel.app/c8/delegation-framework/?room=w16"});
+</script>
+</body>
+</html>
