@@ -4,29 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>100x Tutor | 100xEngineers</title>
-<meta name="description" content="Turn a chatbot into a tutor that asks you the questions. Paste it in after a lecture and see what you really understood.">
+<meta name="description" content="One prompt that turns a chatbot into a 100x tutor: it reads the 100x brain, learns your background, and teaches by asking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/c8/docs.css">
 <script src="/c8/docs.js"></script>
 <style>
-body.read .opener{display:block;font:14px/1.6 var(--mono);margin:.7em 0 1em;overflow-wrap:anywhere;background:none;border:0;padding:0}
 body.read table.dials{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 1.2em}
 body.read table.dials th,body.read table.dials td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
 body.read table.dials th{font-weight:500;color:var(--ink2)}
 body.read table.dials td:first-child{white-space:nowrap}
-body.read .chat{margin:1.2em 0 .6em;display:grid;gap:18px}
-body.read .chat>div{min-width:0}
-body.read .chat .who{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
-body.read .chat .you .who{color:var(--ink2)}
-body.read .chat .you p{color:var(--ink2)}
-body.read .chat p{margin:0 0 .6em}
-body.read .chat p:last-child{margin-bottom:0}
-body.read .chat .skip{color:var(--ink3);font-size:14px}
+body.read .cw{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:1em 0 .5em}
+body.read .cw .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+body.read .cw .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+body.read .cw .bar span{margin-left:8px}
+body.read .cw .msgs{display:flex;flex-direction:column;gap:10px;padding:18px 16px}
+body.read .cw .m{max-width:84%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.5}
+body.read .cw .m p{margin:0 0 .5em;max-width:none}
+body.read .cw .m p:last-child{margin:0}
+body.read .cw .you{align-self:flex-end;background:var(--bg2);border-bottom-right-radius:5px}
+body.read .cw .tut{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:5px}
+body.read .cw .gap{align-self:center;font-size:12px;color:var(--ink3);margin:4px 0}
+body.read .cw .in{margin:0 16px 16px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink3)}
+@media (max-width:560px){body.read .cw .m{max-width:92%}}
 body.read pre.map,body.read pre.cmd{font:12.5px/1.55 var(--mono);overflow-x:auto;margin:.6em 0;padding:0}
-body.read pre.cmd{background:var(--bg2);padding:12px 14px;border-radius:8px}
+body.read pre.cmd{background:var(--bg2);color:var(--ink);padding:12px 14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 body.read .cap{font-size:14px;color:var(--ink3)}
+/* hero */
+body.read .hero{padding:48px 0 4px}
+body.read .hero h1{font-size:clamp(34px,5vw,46px);margin:6px 0 10px}
+body.read .hero .dek{max-width:34em}
+/* start card */
+body.read .start{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 16px;margin:26px 0 8px;box-shadow:var(--float)}
+body.read .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+body.read .steps::before{content:"";position:absolute;top:13px;left:14px;right:calc(33.33% - 14px);height:1px;background:var(--line2)}
+body.read .steps li{position:relative;margin:0;padding:0;font-size:15px;line-height:1.45}
+body.read .steps .no{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--card);border:1px solid var(--line2);font:600 12.5px var(--mono);color:var(--ink2);position:relative;margin-bottom:10px}
+body.read .steps li:first-child .no{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+body.read .steps b{display:block;font-weight:600}
+body.read .steps span{color:var(--ink2);font-size:14px}
+body.read .steps .btn{margin-top:8px}
+body.read .tips{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3)}
+body.read .tips code{font-size:12.5px}
+/* journey */
+body.read section.s .path{list-style:none;margin:1.4em 0 .6em;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+body.read .path::before{content:"";position:absolute;top:8px;left:9px;right:calc(25% - 9px);height:2px;background:linear-gradient(90deg,var(--line2),var(--line2) 45%,var(--det) 55%,var(--prob) 78%,var(--hum))}
+body.read .path li{margin:0;padding:0;position:relative}
+body.read .path .dot{display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3);margin-bottom:12px;position:relative}
+body.read .path .d3{border:0;background:linear-gradient(90deg,var(--det) 50%,var(--prob) 50%)}
+body.read .path .d4{border-color:var(--hum);background:var(--hum)}
+body.read .path .n{display:block;font:500 11.5px var(--mono);color:var(--ink3);margin-bottom:2px}
+body.read .path b{display:block;font-weight:600;font-size:15.5px;line-height:1.3;margin-bottom:4px}
+body.read .path span.t{display:block;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+body.read .path .tag{display:inline-block;vertical-align:top;font:500 11px var(--mono);padding:1px 6px;border-radius:5px;margin:6px 4px 0 0}
+body.read .tag.det{background:var(--det-soft);color:var(--det-ink)}
+body.read .tag.prob{background:var(--prob-soft);color:var(--prob-ink)}
+body.read .tag.hum{background:var(--hum-soft);color:var(--hum-ink)}
+/* compare */
+body.read .vs{display:grid;gap:10px;margin:1.2em 0 .6em}
+body.read .vs .row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--bg2)}
+body.read .vs .row.tu{background:var(--card);border:1px solid var(--line)}
+body.read .vs .lb{font-size:13px;font-weight:600;color:var(--ink2)}
+body.read .vs .row.tu .lb{color:var(--ink)}
+body.read .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body.read .flow .c{font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--card);white-space:nowrap}
+body.read .flow .c.me{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+body.read .flow .a{color:var(--ink3);font-size:13px}
+body.read .flow .loop{font-size:12.5px;color:var(--ink3);margin-left:4px}
+@media (max-width:640px){
+  body.read .steps,body.read section.s .path{grid-template-columns:1fr;gap:16px}
+  body.read .steps .btn{justify-self:start}
+  body.read .path .n{display:none}
+  body.read .steps::before,body.read .path::before{display:none}
+  body.read .steps li,body.read .path li{display:grid;grid-template-columns:34px 1fr;column-gap:10px}
+  body.read .steps .no,body.read .path .dot{grid-row:span 4;margin:0}
+  body.read .vs .row{grid-template-columns:1fr;gap:8px}
+}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -40,75 +94,80 @@ body.read .cap{font-size:14px;color:var(--ink3)}
   <main>
 <details class="mtoc"><summary>Contents</summary><div class="l" id="mtoc"></div></details>
 <div class="hero">
-  <p class="kick">Study tool · Any lecture · Both tracks</p>
+  <p class="kick">Study tool · Whole course · Both tracks</p>
   <h1>100x Tutor</h1>
-  <p class="dek">Turn a chatbot into a tutor that asks you the questions, so you can see what you really understood.</p>
-  <div class="meta"><span>About 25 to 40 short replies per lecture, over as many sittings as you like.</span></div>
+  <p class="dek">A prompt that turns any AI chat into your tutor. It asks, you think, and you leave able to do it yourself.</p>
 </div>
 
-<div class="call"><p class="kick">Start here</p>
-  <p>Copy the tutor, paste it into a new chat, and fill in the last line:</p>
-  <code class="opener">Teach me [topic]. I'm [your background]. Use only these notes: [paste your notes].</code>
-  <button class="btn" id="copy-tutor" type="button">Copy the tutor</button>
+<div class="start">
+  <ol class="steps">
+    <li><span class="no">1</span><b>Copy the tutor</b><button class="btn" id="copy-tutor" type="button">Copy</button></li>
+    <li><span class="no">2</span><b>Paste it into a new chat</b><span>Claude, ChatGPT, Gemini or any other. Send. Nothing to fill in.</span></li>
+    <li><span class="no">3</span><b>Answer its questions</b><span>In your own words. "I don't know" counts.</span></li>
+  </ol>
+  <div class="tips"><span>Turn on web search first, so it can read the 100x brain.</span><span>One topic only? Add <code>Teach me RAG.</code></span></div>
 </div>
 
-<section class="s" id="s01"><h2><span class="n">01</span>Why it's here</h2>
-<p>Following a lecture and being able to do it yourself are two different things. The gap usually shows up when you sit down to build.</p>
-<p>A normal chat hands you the answer, so the AI does the thinking. The tutor asks instead. It finds out what you already know, asks one question at a time, and pushes on the part that is shaky.</p>
-<p>Use it after a lecture, while the notes are fresh, or before an office hour to find out what to ask.</p>
+<section class="s" id="s01"><h2><span class="n">01</span>What it teaches</h2>
+<p>The 100x journey, from the <a href="https://100x-brain.fastmcp.app/" target="_blank" rel="noopener">100x brain</a>. It starts where you are and goes in this order.</p>
+<ol class="path">
+  <li><span class="dot"></span><span class="n">01</span><b>What to build</b><span class="t">A real person with a real problem, before any idea.</span></li>
+  <li><span class="dot"></span><span class="n">02</span><b>How to build it</b><span class="t">Input, process, output. The smallest version first.</span></li>
+  <li><span class="dot d3"></span><span class="n">03</span><b>Rule or judgment</b><span class="t">What a rule can check, and what can't be.</span><span><span class="tag det">rule</span><span class="tag prob">judgment</span></span></li>
+  <li><span class="dot d4"></span><span class="n">04</span><b>A person in the loop</b><span class="t">Where judgment stays human, and the app holds the brakes.</span><span><span class="tag hum">human</span></span></li>
+</ol>
 </section>
 
-<section class="s" id="s02"><h2><span class="n">02</span>How to use it</h2>
-<ol>
-  <li><b>Copy and paste.</b> Open a new chat in Claude, paste the tutor, replace the brackets in the last line, and send.</li>
-  <li><b>Answer in your own words.</b> Guesses help, and "I don't know" is a useful answer. Both show the tutor where to start.</li>
-  <li><b>Save before you stop.</b> Type <code>save state</code> and keep the block it gives you.</li>
-  <li><b>Pick it up later.</b> In a new chat, paste the tutor again, then type <code>resume from:</code> followed by your saved block and your notes.</li>
-</ol>
-<details>
-  <summary>Use Claude Code? Install it once</summary>
-  <pre class="cmd">mkdir -p ~/.claude/skills/100x-tutor &amp;&amp; curl -o ~/.claude/skills/100x-tutor/SKILL.md https://100x-curriculum.vercel.app/c8/100x-tutor/SKILL.md</pre>
-  <p>Then say "teach me tool calling" in any session. Or <a href="/c8/100x-tutor/SKILL.md" download>download the file</a>.</p>
-</details>
+<section class="s" id="s02"><h2><span class="n">02</span>How it teaches</h2>
+<div class="vs">
+  <div class="row"><span class="lb">Normal chat</span><div class="flow"><span class="c me">You ask</span><span class="a">→</span><span class="c">It answers</span></div></div>
+  <div class="row tu"><span class="lb">100x Tutor</span><div class="flow"><span class="c">It asks</span><span class="a">→</span><span class="c me">You think</span><span class="a">→</span><span class="c">It checks</span><span class="a">→</span><span class="c">Next question</span><span class="loop">↻ until you can do it</span></div></div>
+</div>
+<p>First it finds out your background, from what the chat remembers about you or one question. Then one quick question per part, so it knows where to start.</p>
 </section>
 
 <section class="s" id="s03"><h2><span class="n">03</span>What it looks like</h2>
-<p>An HR professional who doesn't code, working through the Lecture 9 notes.</p>
-<div class="chat">
-  <div class="you"><span class="who">You</span><p>Teach me the main ideas from this lecture. I'm from HR and I don't code. Here are the notes: [Lecture 9 notes]</p></div>
-  <div><span class="who">Tutor</span><p>The lecture comes down to 4 ideas: rules vs. prediction, checking an answer, whether a machine can learn it, and your own job. First, a few quick questions to see where you're starting from.</p><p>Your payroll system calculates salaries. Your colleague asks ChatGPT, "Is this candidate a good culture fit?" Which of the two would you expect to give the same answer every time you ask? Why?</p></div>
-  <div class="you"><span class="who">You</span><p>The payroll system I think, because it's just doing math. ChatGPT would probably give different answers because it's kind of looking up opinions from somewhere?</p></div>
-  <div><span class="who">Tutor</span><p>You have the first half: payroll follows fixed rules, so the same input gives the same output. I'll come back to the "looking up opinions" part later, because I think the mechanism is a bit different from that.</p></div>
-  <p class="skip">A little later</p>
-  <div><span class="who">Tutor</span><p>Suppose you wanted a machine to get good at judging hiring decisions. You could start with 10 years of hiring records, with nothing about how each hire turned out. Or a clear definition of a good hire, but no past records. Which would help more, and why?</p></div>
-  <div class="you"><span class="who">You</span><p>Option 1 at first, because 10 years sounds like a lot. But there's nothing saying how each hire turned out, so it couldn't tell which ones were good? And with no records I'm not sure what it would practice on, so maybe neither is enough alone?</p></div>
-  <div><span class="who">Tutor</span><p>You reasoned your way to the right answer. Records without outcomes can't teach right from wrong, and a definition without examples gives nothing to practice on. The lecture's term for this is "verifier first, data second."</p>
-<pre class="map">1 Rules vs. prediction     [██░░░░░░░░]  1/5  &lt;- start here
-2 Checking an answer       [████░░░░░░]  2/5
-3 Can a machine learn it?  [████░░░░░░]  2/5
-4 Your own job             [░░░░░░░░░░]  0/5</pre></div>
+<div class="cw" role="img" aria-label="Example chat between a learner from HR and the tutor">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>New chat</span></div>
+  <div class="msgs">
+    <div class="m you"><p>[pastes the tutor]</p></div>
+    <div class="m tut"><p>Before we start: what do you do, and have you built anything with code or AI tools?</p></div>
+    <div class="m you"><p>I'm in HR. I use ChatGPT for emails, never built anything.</p></div>
+    <div class="m tut"><p>Your payroll system calculates salaries. A colleague asks ChatGPT, "Is this candidate a good culture fit?" Which one gives the same answer every time? Why?</p></div>
+    <div class="m you"><p>Payroll, it's just maths. ChatGPT is kind of looking up opinions?</p></div>
+    <div class="m tut"><p>You have the first half: fixed rules, same input, same output. We'll come back to "looking up opinions", because that's not quite how it works.</p></div>
+    <div class="gap">A little later</div>
+    <div class="m tut"><p>Here's where you stand:</p>
+<pre class="map">What to build         ████░░░░░░  2/5
+How to build it       ██░░░░░░░░  1/5  ← next
+Rules vs. judgment    ██████░░░░  3/5
+Where a person stays  ██░░░░░░░░  1/5</pre></div>
+  </div>
+  <div class="in" aria-hidden="true">Reply…</div>
 </div>
-<p class="cap">Trimmed from a test session.</p>
 </section>
 
 <section class="s" id="s04"><h2><span class="n">04</span>What you can type</h2>
-<table class="dials"><thead><tr><th>Type</th><th>What happens</th></tr></thead><tbody>
-  <tr><td><code>show progress</code></td><td>Shows where you stand on each part</td></tr>
-  <tr><td><code>easier</code> or <code>harder</code></td><td>Changes the difficulty</td></tr>
+<table class="dials"><tbody>
+  <tr><td><code>show progress</code></td><td>Where you stand on each part</td></tr>
+  <tr><td><code>easier</code> / <code>harder</code></td><td>Changes the difficulty</td></tr>
   <tr><td><code>just tell me</code></td><td>Answers this one question, then goes back to asking</td></tr>
-  <tr><td><code>save state</code></td><td>Gives you a block to continue in a new chat</td></tr>
-  <tr><td><code>resume from:</code></td><td>Picks up from a saved block</td></tr>
+  <tr><td><code>save state</code></td><td>A block to paste into a new chat later</td></tr>
+  <tr><td><code>resume from:</code></td><td>Picks up from that block (paste the tutor first)</td></tr>
 </tbody></table>
 </section>
 
 <section class="s" id="s05"><h2><span class="n">05</span>Good to know</h2>
 <ul>
-  <li><b>Levels are practice feedback, not a grade.</b> The target is 3 out of 5, which means you can do it with some help. Ask for full mastery if you want to go further.</li>
-  <li><b>Your practice set stays yours.</b> The tutor will review your draft and show examples on other tasks. It won't write what you hand in.</li>
-  <li><b>It can be wrong.</b> When it disagrees with the notes, go with the notes and bring the question to the office hour. Use the best model you have, because the cheapest one we tried taught a wrong idea in testing.</li>
-  <li><b>Tested on Claude.</b> You can paste it into ChatGPT or Gemini, but we haven't tested it there.</li>
+  <li><b>Levels are feedback, not a grade.</b> The target is 3 out of 5: you can do it with some help.</li>
+  <li><b>Your practice set stays yours.</b> It reviews your draft but won't write what you hand in.</li>
+  <li><b>It can be wrong.</b> If something looks off, bring it to your next session or share it with the 100x team.</li>
 </ul>
-<p class="cap">Adapted from Jane Street's open-source <a href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">socratic-tutor</a>, used under the <a href="/c8/100x-tutor/LICENSE.md">MIT license</a>.</p>
+<details>
+  <summary>Use a coding agent? Save it as a file</summary>
+  <pre class="cmd">curl -o SKILL.md https://100x-curriculum.vercel.app/c8/100x-tutor/SKILL.md</pre>
+  <p>Works with Claude Code, Codex, Gemini CLI, Cursor or any agent that reads files. Tell it: "Read SKILL.md and tutor me." If your agent supports skills, put the file in its skills folder instead.</p>
+</details>
 </section>
 
 <nav class="goon" aria-label="Go on"><h2>Go on</h2><ul>
@@ -121,7 +180,7 @@ body.read .cap{font-size:14px;color:var(--ink3)}
 <footer><div class="wrap"><span>100xEngineers · Cohort 8 · 100x Tutor</span><a href="/">Curriculum map</a></div></footer>
 <script>
 (function(){
-  var OPENER='\n\nTeach me [topic]. I\'m [your background]. Use only these notes: [paste your notes].';
+  var OPENER='\n\nStart now: open the 100x brain, check what you know about me, and begin.';
   var btn=document.getElementById('copy-tutor'), text=null;
   fetch('/c8/100x-tutor/SKILL.md').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
     text=t.replace(/^---[\s\S]*?---\s*/,'').trim()+OPENER;
