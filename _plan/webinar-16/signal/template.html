@@ -32,6 +32,7 @@ h1{font-size:clamp(26px,4.6vw,40px);line-height:1.15;margin:0 0 10px;letter-spac
 .pile i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .5s,transform .5s}
 .pile.lit i.m{background:var(--green);transform:scale(1.15)}
 .pile.lit i:not(.m){opacity:.45}
+[hidden]{display:none!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 /* links */
@@ -106,8 +107,8 @@ html,body{overflow-x:hidden}
 <main>
 <div class="top"><span>The demo · signal from noise</span><span id="pos">1 / 7</span></div>
 
-<section class="step on" data-say="Type the number in the chat.">
-  <h1>Of the links you saved last month, how many did you ever open again?</h1>
+<section class="step on" data-say="Type your guess in the chat.">
+  <h1>He saved 109 posts in one month. How many do you think mattered a month later?</h1>
   <p class="sub">This is Siddhant’s month. One dot is one post he bookmarked on X because it felt important that day.</p>
   <div class="pile" id="pile"></div>
   <div class="two" id="pileN" hidden>
@@ -231,7 +232,7 @@ function sync(){
   steps.forEach(function(s,k){s.classList.toggle('on',k===i)});$('#pos').textContent=(i+1)+' / '+steps.length;
   $('#say').textContent=steps[i].dataset.say||'';$('#back').hidden=i===0;
   var n=$('#next');n.hidden=i===steps.length-1;n.disabled=false;
-  if(i===0)n.textContent=sub?'Now you guess his':'Show the count';
+  if(i===0)n.textContent=sub?'Now spot them yourself':'Show the count';
   else if(i===1){n.textContent='Lock my picks';n.disabled=!Object.keys(picks).length}
   else if(i===2)n.textContent=['Show the LLM’s picks','Give it six sentences','Open the envelope','How did six sentences do that?'][sub];
   else n.textContent=LABEL[i+1]||'Next';
