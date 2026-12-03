@@ -1,0 +1,419 @@
+<style>
+/* 02: a guess, then 109 dots */
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line2);transform:scale(0);transition:transform .35s var(--ease),background .35s}
+.dots.go i{transform:scale(1)}
+.dots i.m{background:var(--det)}
+.dots i.u{background:var(--hum)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.twin{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:16px 0}
+@media (max-width:560px){.twin{grid-template-columns:1fr}}
+/* 04: the North Star, in the field the Cohort 9 page opens on: a white card and the coral star */
+.nsf{display:flex;align-items:flex-start;gap:16px;padding:20px 24px 22px 22px;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.07)}
+.nsf>svg{flex:none;width:30px;height:30px;margin-top:1px;fill:var(--coral)}
+.nsf>div{flex:1;min-width:0}
+.nsk{display:block;margin:0 0 8px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--coral-ink)}
+.sent{font:500 clamp(20px,3.6vw,26px)/1.5 var(--sans);letter-spacing:-.02em;margin:0 0 18px!important}
+.slot{display:inline-block;padding:0 9px;margin:3px 0;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);background:var(--soft);color:var(--ci);font-size:.8em;line-height:1.75;letter-spacing:-.01em}
+.sent.mine{margin:0!important}
+.mine span{border-radius:8px;padding:1px 4px;margin:0 -2px;transition:background .5s,color .5s}
+.mine.lit span{background:var(--soft);color:var(--ci)}
+@media (max-width:560px){.nsf{padding:16px 18px 18px 16px;gap:12px}.nsf>svg{width:24px;height:24px}}
+.filter{position:relative;height:196px;border-radius:18px;background:var(--bg2);overflow:hidden;margin:16px 0}
+.filter .post{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(86%,420px);padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--float);font-size:14.5px;line-height:1.4;transition:top 1.1s var(--e-out),border-color .4s .7s}
+.filter .ns{position:absolute;left:0;right:0;top:99px;border-top:2px dotted var(--coral)}
+.filter .ns span{position:absolute;right:14px;top:-24px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coral-ink)}
+.filter.go .post{top:116px;border-color:var(--hum)}
+/* 05 */
+.steps3{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:14px 0}
+.steps3 .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);background:var(--soft);color:var(--ci);font:700 11px var(--mono);font-style:normal}
+.steps3 b{display:block;margin-top:12px;font:500 17px var(--sans);letter-spacing:-.01em}
+.steps3 small{display:block;margin-top:4px;color:var(--ink2);font-size:14px;line-height:1.45}
+@media (max-width:560px){.steps3{grid-template-columns:1fr}}
+/* 06 */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:16px 0}
+.flow .card{text-align:center;opacity:0;transform:scale(.94);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.flow .card b{display:block;font:500 17px var(--sans);letter-spacing:-.01em}.flow .card small{color:var(--ink2);font-size:13.5px}
+.flow .ar{color:var(--ink3);font-size:20px;opacity:0;transition:opacity .4s}
+.flow.go .card,.flow.go .ar{opacity:1;transform:none}
+.flow.go>:nth-child(2){transition-delay:.25s}.flow.go>:nth-child(3){transition-delay:.4s}.flow.go>:nth-child(4){transition-delay:.65s}.flow.go>:nth-child(5){transition-delay:.8s}
+.flow .one{grid-column:1/-1;text-align:center;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-top:2px solid var(--ink);padding-top:9px;margin-top:4px;opacity:0;transition:opacity .5s 1.1s}
+.flow.go .one{opacity:1}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}.flow.go .ar{transform:rotate(90deg)}}
+.cmp{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}
+.cmp b{font:500 17px var(--sans);letter-spacing:-.01em}.cmp p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+/* 07: the number line */
+.nl{position:relative;margin:34px 0 8px;padding:0 24px}
+.nl .line{height:4px;border-radius:4px;background:var(--line2)}
+.nl .stops{position:relative;height:50px}
+.nl button{position:absolute;top:-24px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:var(--card);color:var(--ci);font:700 14px var(--mono);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .25s var(--e-out)}
+.nl button.on{background:var(--c);color:#fff;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 16%,transparent);transform:translateX(-50%) scale(1.1)}
+.nlcap{min-height:2.8em;margin:0!important;font:500 19px/1.35 var(--sans);letter-spacing:-.015em}
+.tokens{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:14px 0}
+.tok{justify-self:start;font:500 22px/1 var(--mono);padding:9px 14px;border-radius:12px}
+.tok.p{background:var(--hum-soft);color:var(--hum-ink)}.tok.m{background:var(--coral-soft);color:var(--coral-ink)}
+.tokens .muted{color:var(--ink2)}
+/* 09: the loop */
+.loop{display:grid;grid-template-columns:168px 1fr;gap:22px;align-items:center;margin:18px 0}
+.ring{position:relative;width:168px;height:168px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{stroke:var(--bg2)}
+#ringArc{stroke:var(--hum);transition:stroke-dashoffset .9s var(--ease)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:500 44px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring .val small{display:block;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+.log{font:500 13.5px/1.9 var(--mono);color:var(--ink2);min-height:5.7em;margin-bottom:12px}
+.log div{animation:rise .4s var(--e-out)}
+@media (max-width:560px){.loop{grid-template-columns:1fr;justify-items:center}.log{text-align:center}}
+/* 11 */
+.rev{display:flex;align-items:flex-end;gap:16px;height:220px;margin:40px 0 8px;padding:0 6px;border-bottom:1px solid var(--line2)}
+.rev div{flex:1;border-radius:12px 12px 0 0;position:relative;background:var(--c);height:1%;transition:height 1.6s var(--ease)}
+.rev div:first-child{background:var(--line2)}
+.rev div span{position:absolute;top:-30px;left:0;right:0;text-align:center;font:500 18px var(--sans);letter-spacing:-.01em}
+.revx{display:flex;gap:16px;padding:6px 6px 0;color:var(--ink3);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}.revx span{flex:1;text-align:center}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.choose .chip{display:block;padding:20px;border-radius:20px}
+.choose .chip b{display:block;font:500 24px var(--sans);letter-spacing:-.02em;margin-bottom:6px}
+.choose .chip span{color:var(--ink2);font-size:15px;font-weight:400}
+@media (max-width:560px){.choose{grid-template-columns:1fr}}
+/* keep this: one coral tile before the page turns to the task */
+.keep{margin:96px auto 0;max-width:var(--col);padding:0 20px}
+.keep .card{padding:clamp(24px,5vw,40px);border:0;box-shadow:none;border-radius:22px;background:var(--coral-soft)}
+.keep .k{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--coral-ink)}
+.keep p{font:500 clamp(20px,3.4vw,26px)/1.35 var(--sans);margin:12px 0 0;letter-spacing:-.02em;text-wrap:pretty}
+dl.words{display:grid;margin:14px 0 0;border-top:1px solid var(--line)}
+dl.words div{padding:13px 0;border-bottom:1px solid var(--line)}
+dl.words dt{font:500 16px var(--sans)}dl.words dd{margin:3px 0 0;color:var(--ink2);font-size:15px}
+</style>
+
+{{hero}}
+
+<section class="beat c-onb" id="s01">
+  <p class="kick"><i>01</i>The task</p>
+  <h2 class="rv">Every job is a bundle of tasks.</h2>
+  <p class="lede rv">Write each task small. Not "I lead marketing", but "run the weekly leadership meeting". Then ask: how would I check it was done well?</p>
+  <div class="sort card rv" data-name="verify">
+    <p class="mb0"><b>Drag each task into the box that checks it.</b> <span class="muted">(Or tap a task, then a box.)</span></p>
+    <div class="pool mt">
+      <button type="button" class="chip drag" data-bin="rule" data-why="Yes. A rule can say yes or no.">Do the weekly totals add up?</button>
+      <button type="button" class="chip drag" data-bin="crit" data-why="Yes. No single rule, but you can list what a good one has.">Is this email good?</button>
+      <button type="button" class="chip drag" data-bin="crit" data-why="Yes. Same as the email: list what a good one has.">Is this short video good?</button>
+      <button type="button" class="chip drag" data-bin="judg" data-why="Yes. Only a person can say. This one is mine.">Which AI updates are worth teaching?</button>
+    </div>
+    <div class="bins">
+      <div class="bin c-det" data-bin="rule" tabindex="0"><h4>By a rule</h4><small>A rule can say yes or no.</small></div>
+      <div class="bin c-prob" data-bin="crit" tabindex="0"><h4>By criteria</h4><small>You can list what a good one has.</small></div>
+      <div class="bin c-hum" data-bin="judg" tabindex="0"><h4>By judgment</h4><small>Only a person can say.</small></div>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+  </div>
+  <p class="mt rv">The delegation page sorts your own tasks, free. Write your job and your tasks, press <b>Can I verify these?</b>, then pick one.</p>
+  <a class="ghost rv" href="/c8/delegation-framework/" target="_blank" rel="noopener" data-ev="delegation">Open the delegation page ↗</a>
+  <p class="say rv">Everything starts from the task.<small>I picked one of mine.</small></p>
+</section>
+
+<section class="beat c-det" id="s02">
+  <p class="kick"><i>02</i>My task</p>
+  <h2 class="rv">109 saved. How many used?</h2>
+  <p class="lede rv">My task: find the signal in the noise. For every batch, I pick the few AI updates worth teaching. So I asked the room:</p>
+  <div class="chat"><div class="msg me"><span class="who">Me</span>Out of 109 posts I saved last month, how many did I actually use?</div></div>
+  <div class="card rv" id="guess">
+    <p class="mb0"><b>Your guess?</b></p>
+    <div class="row mt" id="guessOpts">
+      <button class="chip" type="button" data-n="4">4</button><button class="chip" type="button" data-n="5">5</button>
+      <button class="chip" type="button" data-n="10">10</button><button class="chip" type="button" data-n="15">15</button><button class="chip" type="button" data-n="30">30</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="legend" id="dotsLegend" hidden><span style="--c:var(--line2)">109 saved</span><span style="--c:var(--det)">22 still mattered a month later</span><span style="--c:var(--hum)"><b data-n15>15</b> I actually used</span></div>
+    <p class="feedback" id="guessFb" aria-live="polite"></p>
+  </div>
+  <p class="mt rv">Then I asked for your number. Most of the chat was under one in ten. I scrolled my live bookmarks:</p>
+  <div class="twin rv">
+    <div class="card"><span class="badge never">probably never</span><p class="mb0 mt">An interview with the head of Anthropic. Useful.</p></div>
+    <div class="card"><span class="badge used">used: a whole lecture</span><p class="mb0 mt">One research paper on LLM memory, far down the list.</p></div>
+  </div>
+  <p class="rv">When you save, you can't see the future. A month later, you can. Your saved posts, watch later and browser history are all there. Count what you used.</p>
+  <p class="say rv">So how do you find the signal, when every creator says it's worth saving?</p>
+</section>
+
+<section class="beat c-prob" id="s03">
+  <p class="kick"><i>03</i>The answer</p>
+  <h2 class="rv">Start with a minimum viable brain.</h2>
+  <p class="lede rv">Write down how you judge, so an AI can filter for you. That's a <b>second brain</b>. The 100x brain took me four years: don't start there.</p>
+  <p class="rv">Founders know MVP: the smallest product that is still useful. Start with the smallest brain that is still useful. Three files. <b>Tap each one.</b></p>
+  <div class="flips rv">
+    <button class="flip" type="button" data-name="me.md"><span class="in"><span class="face front"><b>me.md</b><span class="hint">Tap to open</span></span><span class="face back"><b>me.md</b><span>My North Star, and how I judge what is worth my time. We wrote this one today.</span></span></span></button>
+    <button class="flip" type="button" data-name="now.md"><span class="in"><span class="face front"><b>now.md</b><span class="hint">Tap to open</span></span><span class="face back"><b>now.md</b><span>What I'm working on this week.</span></span></span></button>
+    <button class="flip" type="button" data-name="told.md"><span class="in"><span class="face front"><b>told.md</b><span class="hint">Tap to open</span></span><span class="face back"><b>told.md</b><span>What it must always follow.</span></span></span></button>
+  </div>
+  <p class="mt muted rv">.md means Markdown: a plain text file. Notepad, TextEdit or any notes app writes one, and AI reads it well.</p>
+</section>
+
+<section class="beat c-diff" id="s04">
+  <p class="kick"><i>04</i>Line one</p>
+  <h2 class="rv">Your North Star.</h2>
+  <p class="lede rv">Your goal for the next six months, in one sentence, with a number someone else can check.</p>
+  <div class="card nsf rv">
+    <svg viewBox="391 7 26 24.5" aria-hidden="true"><path d="M404 8l3.5 7.6 8.2.9-6.1 5.6 1.7 8.1-7.3-4.2-7.3 4.2 1.7-8.1-6.1-5.6 8.2-.9z"/></svg>
+    <div>
+      <span class="nsk">North Star</span>
+      <p class="sent" id="nsSent">By <span class="slot c-diff">month and year</span>, I am <span class="slot c-prob">what you become</span> doing <span class="slot c-hum">what you will do</span> at <span class="slot c-det">a number someone else can check</span>.</p>
+      <button class="btn" type="button" id="nsFill">Show mine</button>
+      <p class="sent mine" id="nsMine" hidden>"By <span class="c-diff">June 2027</span>, I want to become <span class="c-prob">a founder of an AI company</span>, <span class="c-hum">helping</span> <span class="c-det">one million</span> <span class="c-hum">students apply AI and earn more than they earn now</span>."</p>
+      <p class="muted mt mb0" id="nsNote" hidden>Typed live in the room. In June 2027, anyone can count the students.</p>
+    </div>
+  </div>
+  <p class="mt rv">Why first? Because your North Star decides what is signal. Watch a post hit mine:</p>
+  <div class="filter rv" id="filter">
+    <div class="post">A company that helps others train an AI on their own data.</div>
+    <div class="ns"><span>my North Star</span></div>
+  </div>
+  <div class="row rv"><button class="ghost" type="button" id="filterGo">Worth my time?</button><span class="feedback ok" id="filterFb" aria-live="polite"></span></div>
+  <p class="say rv">Your North Star is the filter.<small>Line two is harder: how do you judge what is worth your time?</small></p>
+</section>
+
+<section class="beat c-hum" id="s05">
+  <p class="kick"><i>05</i>Hot seat</p>
+  <h2 class="rv">In the hot seat: reaching wealthy clients.</h2>
+  <p class="lede rv">One person worked theirs through live. They sell at a bank, and want new wealthy clients without the field team doing all the legwork. Later: the same clients for their own luxury real estate business.</p>
+  <div class="steps3 rv">
+    <div class="card"><i class="n">1</i><b>Who</b><small>High net worth individuals (HNIs): worth more than ₹50 crore.</small></div>
+    <div class="card"><i class="n">2</i><b>How to reach them</b><small>An email with a phone number. HNIs rarely answer calls.</small></div>
+    <div class="card"><i class="n">3</i><b>The pitch</b><small>How we would manage and grow their money.</small></div>
+  </div>
+  <div class="chat" data-play="view">
+    <div class="msg me"><span class="who">Me</span>Where did your current customers come from, and which pitch made them say yes?</div>
+    <div class="msg room"><span class="who">Hot seat</span>A contact tool on LinkedIn gave names and emails, but many were out of date. The few that worked came through referrals. The pitch hasn't been tried yet.</div>
+  </div>
+  <div class="quiz card rv" data-name="cold-warm">
+    <p class="q">At ₹50 crore, what gets you the first meeting?</p>
+    <div class="opts">
+      <button class="chip" type="button">Cold emails, sent at scale</button>
+      <button class="chip" type="button" data-right>Warm: referrals, and groups where they already meet</button>
+    </div>
+    <p class="why">At this level, cold won't work; warm will. Referrals, and groups like YPO (the Young Presidents' Organization). Get one or two real meetings, then capture what happens.</p>
+  </div>
+</section>
+
+<section class="beat c-coral" id="s06">
+  <p class="kick"><i>06</i>The record</p>
+  <h2 class="rv">One record: pitch, meeting, verdict.</h2>
+  <p class="lede rv">For every meeting, keep three things.</p>
+  <div class="flow" id="flow">
+    <div class="card"><b>The pitch</b><small>what you sent</small></div><span class="ar">→</span>
+    <div class="card"><b>The meeting</b><small>its transcript</small></div><span class="ar">→</span>
+    <div class="card"><b>The verdict</b><small>yes · maybe · no</small></div>
+    <div class="one">= one record</div>
+  </div>
+  <div class="quiz card rv" data-name="verdict">
+    <p class="q">"I like it, but I'm travelling. Let's meet next quarter." Which verdict?</p>
+    <div class="opts row"><button class="chip" type="button">Yes</button><button class="chip" type="button" data-right>Maybe</button><button class="chip" type="button">No</button></div>
+    <p class="why">A maybe. Five records like this is a good start.</p>
+  </div>
+  <p class="mt rv">Notice the shape. It's my saved posts again: what you did, and what happened later.</p>
+  <div class="cmp rv">
+    <div class="card"><b>A saved post</b><p>Did I use it?</p></div>
+    <div class="card"><b>A pitch</b><p>Did they say yes?</p></div>
+  </div>
+  <p class="say rv">But how does an AI learn anything from five records?</p>
+</section>
+
+<section class="beat c-det" id="s07">
+  <p class="kick"><i>07</i>The number</p>
+  <h2 class="rv">Score it, from −1 to 10.</h2>
+  <p class="lede rv">A feeling is hard to teach. A number is easy. Each saved post gets a number for what happened to it. <b>Tap the numbers.</b></p>
+  <div class="card rv">
+    <div class="nl" id="nl">
+      <div class="line"></div>
+      <div class="stops">
+        <button type="button" class="c-coral" style="left:0%" data-cap="AI slop, or a rumour. The worst gets less than zero.">−1</button>
+        <button type="button" class="c-onb" style="left:20%" data-cap="Harmless, and never used.">0</button>
+        <button type="button" class="c-det" style="left:58%" data-cap="I will use it someday.">5</button>
+        <button type="button" class="c-hum" style="left:100%" data-cap="I used it.">10</button>
+      </div>
+    </div>
+    <p class="nlcap" id="nlCap" aria-live="polite">I used it.</p>
+  </div>
+  <p class="mt rv">Then the test, this week's exercise for my students. An AI reads my me.md and ten saved posts, without my numbers, and picks the ones I'd use. Each pick earns that post's number:</p>
+  <div class="tokens rv"><span class="tok p">+10</span><span class="muted">it picks one I used</span><span class="tok m">−1</span><span class="muted">it picks slop</span></div>
+  <p class="rv">The total says how close its judgment is to mine. <a href="/office-hour/second-brain/tutorial" data-ev="notes-s07">Watch it play out on my real saves →</a></p>
+  <p class="rv">The big AI labs train their AI on scores like these; this is the smallest version. Pitches work the same way, on your own scale:</p>
+  <div class="cmp rv">
+    <div class="card"><b>My saved posts</b><p>−1 to 10. Did I use it?</p></div>
+    <div class="card"><b>The pitch</b><p>0 to 10. A yes is 10; a maybe who loved it, 8.</p></div>
+  </div>
+  <p class="rv">Score every record yourself: no AI does this step. Then put the scored records in me.md, under your North Star.</p>
+  <p class="say rv">The AI doesn't remember you between chats. <span class="grad">The file is the memory.</span></p>
+</section>
+
+<section class="beat c-prob" id="s08">
+  <p class="kick"><i>08</i>Simulate</p>
+  <h2 class="rv">Ask before the next meeting.</h2>
+  <p class="lede rv">A sixth client, a draft pitch, a meeting next week. Open any AI chat and play it out first.</p>
+  <div class="chat" id="sim" data-play="click">
+    <div class="msg me"><span class="who">You</span>Here's my me.md: my second brain. Use it to judge.</div>
+    <div class="msg me"><span class="who">You</span>Here's my draft pitch, and who the client is.</div>
+    <div class="msg me"><span class="who">You</span>Going by my records, how will this land? Score it out of 10.</div>
+    <div class="msg ai" data-who="AI" data-think="1500"><span class="who">AI</span>Going by your five records: <b>8 out of 10</b>.</div>
+  </div>
+  <button class="btn" type="button" data-plays="sim">Run the simulation</button>
+  <p class="mt rv">That's a <b>simulation</b>: the meeting on paper, before the real one. The 8 is the example we played in the room.</p>
+  <p class="say rv">Is 8 good enough?</p>
+</section>
+
+<section class="beat c-hum" id="s09">
+  <p class="kick"><i>09</i>The loop</p>
+  <h2 class="rv">Don't stop until it scores 10.</h2>
+  <div class="chat"><div class="msg me"><span class="who">You</span>Don't stop until this pitch scores 10 out of 10.</div></div>
+  <div class="loop card rv">
+    <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44" fill="none" stroke-width="8"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><div class="val"><div><span id="ringVal">?</span><small>out of 10</small></div></div></div>
+    <div><div class="log" id="loopLog" aria-live="polite"></div><button class="btn" type="button" id="loopGo">Run the loop</button></div>
+  </div>
+  <p class="mt rv">A goal, a score, and the AI trying again until it gets there: that's a <b>loop</b>. You stop doing the work. You design the goal. In a free chat, you keep it going: paste the rewrite back and ask again.</p>
+  <p class="rv"><b>Three ways to make it stronger.</b> Tap each.</p>
+  <div class="flips rv">
+    <button class="flip" type="button" data-name="time"><span class="in"><span class="face front"><b>Give it time</b><span class="hint">Tap</span></span><span class="face back"><span>For a ₹50 crore client, I'd let it run 24 hours. Long runs cost money; here it's worth it.</span></span></span></button>
+    <button class="flip" type="button" data-name="tools"><span class="in"><span class="face front"><b>Give it tools</b><span class="hint">Tap</span></span><span class="face back"><span>Claude's <b>connectors</b> link it to other apps: send an email, make a doc or a deck. LinkedIn too.</span></span></span></button>
+    <button class="flip" type="button" data-name="brain"><span class="in"><span class="face front"><b>Give it your brain</b><span class="hint">Tap</span></span><span class="face back"><span>As me.md grows, make it a <b>skill</b>: files Claude or ChatGPT opens only when needed. Type "Create a skill for my second brain", then paste me.md.</span></span></span></button>
+  </div>
+  <p class="mt rv">My skills grow the same way. One is built from The Mom Test, a book on asking better questions in customer conversations. Every conversation adds to it, and before a call I practise against it.</p>
+  <p class="say rv">The real meeting is still the final check.<small>Its result is your next record. Once it judges a little like you, collect more.</small></p>
+</section>
+
+<section class="beat c-onb" id="s10">
+  <p class="kick"><i>10</i>Pushback</p>
+  <h2 class="rv">"What about finding the leads?"</h2>
+  <div class="chat" data-play="view">
+    <div class="msg room"><span class="who">Hot seat</span>You started from step three. Step one and step two, finding leads without referrals and getting the right contacts, are not covered.</div>
+    <div class="msg me"><span class="who">Me</span>Fair. Finding leads is a different job, with a different goal. It needs its own records.</div>
+  </div>
+  <p class="rv">I picked the pitch because I have scored pitches like these before. For leads there were no real examples yet, and I won't make them up. An AI that learns from made-up examples gives you made-up judgment.</p>
+  <p class="say rv">The task is not the bottleneck. <span class="grad">The data is.</span><small>Bring real examples of good from your own past. Then this works in any field, with any tool.</small></p>
+</section>
+
+<section class="beat c-diff" id="s11">
+  <p class="kick"><i>11</i>Why it matters</p>
+  <h2 class="rv">Sell your judgment, or keep it.</h2>
+  <p class="lede rv">Look at what AI companies pay for now. Mercor, founded in 2023, finds experts who can judge a sales call, a legal document or code, writes down how they judge, and sells it to the labs.</p>
+  <div class="card rv" id="mercor">
+    <p class="mb0"><b>Mercor's yearly revenue</b> <span class="muted">(its own figures)</span></p>
+    <div class="rev"><div style="--h:2%"><span>$1M</span></div><div style="--h:100%"><span>$2B+</span></div></div>
+    <div class="revx"><span>then</span><span>a little over two years later</span></div>
+  </div>
+  <p class="mt rv"><b>So: which would you pick?</b></p>
+  <div class="choose rv" id="choose">
+    <button class="chip" type="button" data-k="sell"><b>Sell it</b><span>Join a lab, or a company like Mercor. Your judgment makes their AI better.</span></button>
+    <button class="chip" type="button" data-k="keep"><b>Keep it</b><span>Build your own second brain, and your own tools on it.</span></button>
+  </div>
+  <p class="say rv" id="chooseSay" hidden>At 100xEngineers we chose to keep it, and build.<small>Either way, the raw material is the same: your judgment, written down and scored. Own your data.</small></p>
+</section>
+
+<section class="beat c-prob" id="s12">
+  <p class="kick"><i>12</i>Q&amp;A</p>
+  <h2 class="rv">Questions from the room.</h2>
+  <div class="flips rv">
+    <button class="flip" type="button" data-name="whatsapp"><span class="in"><span class="face front"><b>"Can it read my WhatsApp chats?"</b><span class="hint">Tap for the answer</span></span><span class="face back"><span>Yes. Export a chat as a file and give it to the AI: no live link needed. If no connector exists for an app, an AI can write one.</span></span></span></button>
+    <button class="flip" type="button" data-name="trust"><span class="in"><span class="face front"><b>"How do you build trust? Sandboxes?"</b><span class="hint">Tap for the answer</span></span><span class="face back"><span>I rarely use sandboxes: they're hard to look inside. I run long jobs on computers I own, each with its own email account, so they never touch my personal data.</span></span></span></button>
+    <button class="flip" type="button" data-name="paid"><span class="in"><span class="face front"><b>"Are connectors only on Claude's paid plan?"</b><span class="hint">Tap for the answer</span></span><span class="face back"><span>No, the free plan has them too. And your task needs none: any free chat will do.</span></span></span></button>
+  </div>
+  <h3 class="mt" style="margin-top:44px">Check yourself</h3>
+  <div class="quiz card" data-name="check-8">
+    <p class="q">Your last five pitches: three yeses, one maybe, one no. The AI scores your next draft 8 out of 10. Before the meeting?</p>
+    <div class="opts">
+      <button class="chip" type="button">Go now: 8 is good enough</button>
+      <button class="chip" type="button" data-right>Set the goal: "Don't stop until it scores 10 out of 10"</button>
+      <button class="chip" type="button">Ask it to write twenty more pitches</button>
+    </div>
+    <p class="why">Paste each rewrite back and ask again. Then go to the meeting: its result becomes record six.</p>
+  </div>
+  <div class="quiz card" data-name="check-fake">
+    <p class="q">A friend has no past pitches, so they ask an AI to write twenty, and score those. What's wrong?</p>
+    <div class="opts">
+      <button class="chip" type="button">Nothing: more data is better</button>
+      <button class="chip" type="button" data-right>Made-up examples teach made-up judgment</button>
+    </div>
+    <p class="why">The data is the bottleneck, not the task. Five real pitches, scored by what really happened, beat twenty invented ones.</p>
+  </div>
+  <div class="quiz card" data-name="check-resume">
+    <p class="q">Your job includes shortlisting resumes. What decides a record's score?</p>
+    <div class="opts">
+      <button class="chip" type="button">How good the resume looks to you</button>
+      <button class="chip" type="button" data-right>What happened later: were they hired, and did they do well?</button>
+    </div>
+    <p class="why">You never learn what happened to people you turned down, so start with the ones you shortlisted.</p>
+  </div>
+  <details class="more mt"><summary>Words from this session</summary>
+    <dl class="words">
+      <div><dt>Second brain</dt><dd>What you know, written down so an AI can read it and judge the way you do.</dd></div>
+      <div><dt>Minimum viable brain</dt><dd>The smallest second brain that is still useful: three files, starting with me.md.</dd></div>
+      <div><dt>Markdown (.md)</dt><dd>A plain text file. AI reads it well; any notes app can write one.</dd></div>
+      <div><dt>Record</dt><dd>One past example: what you did, what was said, how it ended, with your score.</dd></div>
+      <div><dt>Simulation</dt><dd>Asking an AI, from your records, how your next attempt will likely land, before you try it for real.</dd></div>
+      <div><dt>Loop</dt><dd>A goal and a score, with the AI trying again until it reaches the goal.</dd></div>
+      <div><dt>Connector</dt><dd>A link that lets Claude act in another app, like email or docs.</dd></div>
+      <div><dt>Skill</dt><dd>A set of files Claude or ChatGPT keeps and opens only when the task needs it.</dd></div>
+    </dl>
+  </details>
+</section>
+
+<div class="keep rv"><div class="card"><span class="k">Keep this</span><p>A second brain starts as one file, me.md: your North Star, and real examples from your past, each with a score. An AI that reads it can tell you how your next attempt will land, and keep improving it until it scores 10.</p></div></div>
+
+{{closer}}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = window.SB; if (!S) return;
+  /* 02: guess, then 109 dots */
+  var dots = document.getElementById('dots');
+  for (var i = 0; i < 109; i++) dots.appendChild(document.createElement('i'));
+  var D = dots.children;
+  document.querySelectorAll('#guessOpts .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = +b.dataset.n, fb = document.getElementById('guessFb');
+      document.querySelectorAll('#guessOpts .chip').forEach(function (x) { x.disabled = true; x.classList.toggle(x.dataset.n === '15' ? 'right' : 'x', true); });
+      if (g !== 15) b.classList.add('wrong');
+      dots.classList.add('go'); document.getElementById('dotsLegend').hidden = false;
+      for (var k = 0; k < 109; k++) D[k].style.transitionDelay = (S.RM ? 0 : k * 6) + 'ms';
+      S.wait(900).then(function () { for (var k = 0; k < 22; k++) { D[k].style.transitionDelay = (S.RM ? 0 : k * 40) + 'ms'; D[k].classList.add('m'); } return S.wait(1100); })
+       .then(function () { for (var k = 0; k < 15; k++) { D[k].style.transitionDelay = (S.RM ? 0 : k * 60) + 'ms'; D[k].classList.add('u'); } return S.wait(1000); })
+       .then(function () { fb.className = 'feedback ' + (g === 15 ? 'ok' : 'no'); fb.textContent = g === 15 ? 'Spot on: 15. You read me well.' : 'The chat guessed 4, 5, 10 and 15. It was 15.'; if (g === 15) S.burstFrom(b, 70); });
+      S.ev('sb_guess', { guess: g });
+    });
+  });
+  /* 04: fill the North Star, then the filter */
+  document.getElementById('nsFill').addEventListener('click', function (e) {
+    var btn = e.currentTarget, mine = document.getElementById('nsMine');
+    btn.style.display = 'none'; mine.hidden = false; mine.classList.add('pop');
+    S.wait(500).then(function () { mine.classList.add('lit'); return S.wait(700); }).then(function () { document.getElementById('nsNote').hidden = false; });
+    S.ev('sb_ns_fill');
+  });
+  document.getElementById('filterGo').addEventListener('click', function (e) {
+    e.currentTarget.disabled = true; document.getElementById('filter').classList.add('go');
+    S.wait(1200).then(function () { document.getElementById('filterFb').textContent = 'Yes: I teach people to apply AI. An AI that reads my North Star makes the same call.'; });
+  });
+  /* 06: the record flow */
+  S.onView(document.getElementById('flow'), function () { document.getElementById('flow').classList.add('go'); });
+  /* 07: number line */
+  var nl = document.querySelectorAll('#nl button'), cap = document.getElementById('nlCap');
+  nl.forEach(function (b) { b.addEventListener('click', function () { nl.forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); cap.textContent = b.dataset.cap; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); }); });
+  nl[3].classList.add('on');
+  /* 09: the loop */
+  document.getElementById('loopGo').addEventListener('click', function (e) {
+    var btn = e.currentTarget, log = document.getElementById('loopLog'), val = document.getElementById('ringVal'), arc = document.getElementById('ringArc');
+    btn.disabled = true; log.innerHTML = ''; S.ev('sb_loop');
+    var steps = [[8, 'Score 8 / 10 · rewrite'], [9, 'Score 9 / 10 · rewrite'], [10, 'Score 10 / 10 · you send it']], p = Promise.resolve();
+    steps.forEach(function (st) { p = p.then(function () { val.textContent = st[0]; arc.style.strokeDashoffset = 276.5 * (1 - st[0] / 10); var d = document.createElement('div'); d.textContent = st[1]; log.appendChild(d); return S.wait(1100); }); });
+    p.then(function () { S.burstFrom(arc, 110); btn.textContent = 'Run it again'; btn.disabled = false; });
+  });
+  /* 11: Mercor bars, then the choice */
+  S.onView(document.getElementById('mercor'), function () { document.querySelectorAll('#mercor .rev div').forEach(function (d) { d.style.height = d.style.getPropertyValue('--h'); }); });
+  document.querySelectorAll('#choose .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#choose .chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var say = document.getElementById('chooseSay'); say.hidden = false; say.classList.add('in', 'pop');
+      if (b.dataset.k === 'keep') S.burstFrom(b, 60);
+      S.ev('sb_choose', { pick: b.dataset.k });
+    });
+  });
+});
+</script>
