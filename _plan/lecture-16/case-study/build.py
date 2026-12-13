@@ -50,8 +50,8 @@ assert P == [0, 25, 100] and B[1] == [50, 50, 50] and sorted(B[2]) == [95, 95, 1
 assert [(r["me"][0]["score"], r["me"][0]["max"]) for r in rounds] == [(-2, 10), (10, 40), (20, 20)]
 def round_block(r):
     x = r["me"][0]
-    return f'<p class="big"><b>{pct(x["score"], x["max"])}%</b> {str(x["score"]).replace("-", "−")} of {x["max"]} · it picked {len(x["picks"])} of 10, {len(x["matched"])} taught</p>' + saved(r["rows"], r["titles"], x["picks"])
-bars = "".join(f'<li class="on"><span class="col"><i style="height:{max(4, P[k])}%"></i></span><b>{P[k]}%</b><small>Round {k + 1}<br>{str(r["me"][0]["score"]).replace("-", "−")} of {r["me"][0]["max"]}</small></li>' for k, r in enumerate(rounds))
+    return f'<p class="big"><b>{pct(x["score"], x["max"])}%</b> {str(x["score"]).replace("-", "−")} of {x["max"]} points · it picked {len(x["picks"])} of 10, {len(x["matched"])} taught</p>' + saved(r["rows"], r["titles"], x["picks"])
+bars = "".join(f'<li class="on"><span class="col"><i style="height:{max(4, P[k])}%"></i></span><b>{P[k]}%</b><small>Round {k + 1}<br>10 posts, {r["me"][0]["max"] // 10} taught<br>{str(r["me"][0]["score"]).replace("-", "−")} of {r["me"][0]["max"]} points</small></li>' for k, r in enumerate(rounds))
 
 # ---- what "used" means: the evidence
 old = [v["label"] for v in TAUGHT.values()]
@@ -140,9 +140,12 @@ body.read ol.good li{counter-increment:g;display:grid;grid-template-columns:30px
 body.read ol.good li::before{content:counter(g);grid-row:span 2;font:600 13px var(--sans);color:var(--hum-ink);background:var(--hum-soft);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin-top:1px}
 body.read ol.good b{font-weight:600;color:var(--ink)}
 body.read ol.good span{grid-column:2}
+body.read .bars li{width:124px} body.read .bars small{white-space:nowrap}
 body.read table.ck{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;line-height:1.45}
-body.read table.ck th{text-align:left;font-weight:600;font-size:13px;color:var(--ink3);padding:6px 10px 6px 0;border-bottom:1px solid var(--line2)}
-body.read table.ck td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+body.read table.ck th{text-align:left;font-weight:600;font-size:13px;color:var(--ink3);padding:11px 8px;border-bottom:1px solid var(--line2)}
+body.read table.ck td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+body.read table.ck :is(th,td):first-child{padding-left:18px} body.read table.ck :is(th,td):last-child{padding-right:18px}
+body.read table.ck tbody tr:last-child td{border-bottom:0}
 body.read table.ck td.ok b{color:var(--hum-ink)} body.read table.ck td.bad b{color:var(--coral-ink)}
 body.read table.ck td.num{font:600 20px var(--sans);color:var(--ink);white-space:nowrap}
 body.read table.ck td.num small{font-weight:400}
@@ -150,6 +153,9 @@ body.read table.ck td.qt{font-size:14px;color:var(--ink2);font-style:italic}
 body.read table.ck td.num.neg{color:var(--coral-ink)}
 body.read .loop li small{display:block;font-size:13px;color:var(--ink3);margin-top:4px}
 @media (max-width:600px){body.read ul.sv li{grid-template-columns:20px 1fr}body.read ul.sv .end{grid-column:2}body.read .fc summary{grid-template-columns:70px 1fr}body.read .fc summary i{display:none}}
+@media (max-width:600px){body.read .bars{gap:10px}body.read .bars li{width:auto;flex:1 1 0}body.read .bars small{font-size:12px}}
+@media (max-width:600px){body.read table.ck.stack thead{display:none}body.read table.ck.stack tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}body.read table.ck.stack tr:last-child{border-bottom:0}body.read table.ck.stack td,body.read table.ck.stack td:is(:first-child,:last-child){display:block;padding:0;border:0}body.read table.ck.stack td+td{margin-top:9px}
+body.read table.ck.stack td::before{display:block;font:500 12px/1.5 var(--sans);color:var(--ink3)}body.read table.ck.s1 td:nth-child(2)::before{content:"Where I taught it"}body.read table.ck.s1 td:nth-child(3)::before{content:"From the notes"}body.read table.ck.s2 td:nth-child(2)::before{content:"In my Lecture 1 notes"}body.read table.ck.s3 td:nth-child(3)::before{content:"Second chat: does the line support it?"}}
 """
 
 body = f"""
@@ -171,14 +177,14 @@ body = f"""
   <li><b>A check you tested.</b><span>On saves where you already know the answer. <a href="#p2c">My check</a></span></li>
   <li><b>One thing it does for you, checked against what you really did.</b><span><a href="#p3">My weekly digest</a></span></li>
 </ol>
-<div class="find">My scores: <b>{P[0]}%, {P[1]}%, {P[2]}%</b>. One fix from gaps.md took it from <b>{sc(t1)[0]} to {sc(t1b)[0]} of {sc(t1b)[1]}</b> on the saves it came from. New saves were already right. Its first digest found one of the two posts I went on to teach. All of it is on this page, the misses too.</div>
+<div class="find">My scores: <b>{P[0]}%, {P[1]}%, {P[2]}%</b>. One fix from gaps.md took it from <b>{sc(t1)[0]} to {sc(t1b)[0]} of {sc(t1b)[1]} points</b> on the saves it came from. New saves were already right. Its first digest found one of the two posts I went on to teach. All of it is on this page, the misses too.</div>
 </section>
 
 <section class="s" id="used"><h2>What "used" means here</h2>
 <p>A lot of what I teach comes from what I read that week. So my tick has a test anyone can run:</p>
 <p class="mine">Did the idea in the post show up in a session I taught <b>after</b> I saved it?</p>
 <p>I checked all 109 saved posts against the notes of 23 sessions. <b>{N_T} passed.</b> Each one has the post, the session, both dates, and the words from the notes.</p>
-<table class="ck"><thead><tr><th>The post I saved</th><th>Where I taught it</th><th>From the notes</th></tr></thead><tbody>{evidence()}</tbody></table>
+<table class="ck stack s1"><thead><tr><th>The post I saved</th><th>Where I taught it</th><th>From the notes</th></tr></thead><tbody>{evidence()}</tbody></table>
 <div class="find"><b>My memory was a poor judge.</b> Before this check I had ticked these from memory. Of the {N_T}, I had marked {N_USED} as used, {N_WISH} as "wish I had", and {N_NEVER} as never used. I taught all {N_T}.</div>
 <p>{len(NEAR)} more were <b>near</b>: the same theme as a session, not the same idea. A pick there scores 0. Everything else costs −1.</p>
 <p><b>What to copy:</b> pick a test for "used" that leaves a trace. A commit, a sent email, a slide, a line in your notes. Then check the dates.</p>
@@ -186,7 +192,7 @@ body = f"""
 
 <section class="s" id="back"><h2>No saved posts? Work backwards</h2>
 <p>My saves start on 25 Sep. Lecture 1, the State of AI, was on 19 Sep. So I went the other way: I took what I taught, and searched X for who had said it before that day.</p>
-<table class="ck"><thead><tr><th>Posted before 19 Sep</th><th>In my Lecture 1 notes</th></tr></thead><tbody>{back}</tbody></table>
+<table class="ck stack s2"><thead><tr><th>Posted before 19 Sep</th><th>In my Lecture 1 notes</th></tr></thead><tbody>{back}</tbody></table>
 <p><b>What to copy:</b> take one thing you used last month. Search for the post that said it, with a date before you used it. Five of these and you have a first round.</p>
 </section>
 
@@ -231,6 +237,7 @@ body = f"""
 <details class="pr"><summary><span><b>Round 2</b>saved {r2["dates"]} · {P[1]}%</span><i>See it</i></summary><div style="padding:0 14px 6px;border-top:1px solid var(--line)">{round_block(r2)}<p class="note">The three lines after this round:</p><div class="hcard">{e(r2["lines"])}</div></div></details>
 <details class="pr"><summary><span><b>Round 3</b>saved {r3["dates"]} · {P[2]}%</span><i>See it</i></summary><div style="padding:0 14px 6px;border-top:1px solid var(--line)">{round_block(r3)}<p class="note">The three lines after this round:</p><div class="hcard">{e(r3["lines"])}</div></div></details>
 <ol class="bars" aria-label="Score by round">{bars}</ol>
+<p>Every round has ten posts. The top score is 10 points for each one I went on to teach, so it changes from round to round.</p>
 <div class="find"><b>My finding.</b> The bars climbed: {P[0]}%, {P[1]}%, {P[2]}%. Then I ran the same lists with only my North Star in the file. Round 2: {B[1][0]}%, better than my me.md. Round 3: {min(B[2])}% twice and {max(B[2])}% once, against {P[2]}% with my me.md. So the rounds in the file hurt in round 2 and added almost nothing in round 3. Most of the climb came from the list getting easier, and from the North Star.</div>
 <p><b>What to copy:</b> report the bars as they came. If you can, run the North Star alone on the same list. That is how you know what your file added.</p>
 </section>
@@ -274,15 +281,15 @@ body = f"""
 </section>
 
 <section class="s" id="p2b"><h2>The first gap, fed back</h2>
-<p>Fourteen saves from late September. I taught two of them. It picked neither, and scored <b>{sc(t1)[0]} of {sc(t1)[1]}</b>.</p>
+<p>Fourteen saves from late September. I taught two of them. It picked neither, and scored <b>{sc(t1)[0]} of {sc(t1)[1]} points</b>.</p>
 {saved(t1["rows"], t1["titles"], [p["i"] for p in t1["picks"]])}
 <p>I sent this in the same chat:</p>
 <div class="hcard">{e(R2["gapPrompt"].strip())}</div>
 {reply("The gap line, the file to fix, and the line to add", R2["gapReply"])}
 <p>I put its line into me.md and ran both tests again.</p>
 <table class="ck"><thead><tr><th></th><th>Files after Part 1</th><th>With the fix in me.md</th></tr></thead><tbody>
-<tr><td>The fourteen saves the gap came from</td><td class="num">{sc(t1)[0]} <small>of {sc(t1)[1]}</small></td><td class="num">{sc(t1b)[0]} <small>of {sc(t1b)[1]}</small></td></tr>
-<tr><td>Ten saves it had never seen</td><td class="num">{sc(g2a)[0]} <small>of {sc(g2a)[1]}</small></td><td class="num">{sc(g2b)[0]} <small>of {sc(g2b)[1]}</small></td></tr>
+<tr><td>The fourteen saves the gap came from</td><td class="num">{sc(t1)[0]} <small>of {sc(t1)[1]} points</small></td><td class="num">{sc(t1b)[0]} <small>of {sc(t1b)[1]} points</small></td></tr>
+<tr><td>Ten saves it had never seen</td><td class="num">{sc(g2a)[0]} <small>of {sc(g2a)[1]} points</small></td><td class="num">{sc(g2b)[0]} <small>of {sc(g2b)[1]} points</small></td></tr>
 </tbody></table>
 <div class="find"><b>My finding.</b> The fix found the post it came from. The new ten needed no fix: it picked {ext(D[str(g2hit["row"])]["url"], g2hit["title"].rstrip("."))} both times, which I taught on {day(g2t["date"])}: "{e(g2t["quote"])}" One post it still skips, even after the fix: {ext(D[str(t1m)]["url"], LINES[str(t1m)].rstrip("."))}. That is gap 2, and it is open.</div>
 <p><b>What to copy:</b> keep some saves aside that nothing has seen. They tell you whether a fix was needed at all, and whether it broke anything.</p>
@@ -291,7 +298,7 @@ body = f"""
 <section class="s" id="p2c"><h2>What the checks did</h2>
 <p><span class="rule"><b>The rule passed all {len(testp)} picks.</b></span> Every line it quoted was really in my files. By hand: copy the line, and search for it in your file.</p>
 <p><span class="llm"><b>The second chat said no twice.</b></span> Six picks, from the tests and from Part 3:</p>
-<table class="ck"><thead><tr><th>It picked</th><th>What became of it</th><th>Second chat: does the line support it?</th></tr></thead><tbody>{check_rows([("Fourteen saves, after the fix", t1b), ("Ten new saves, after the fix", g2b), ("Part 3, the week", week)])}</tbody></table>
+<table class="ck stack s3"><thead><tr><th>It picked</th><th>Outcome</th><th>Second chat: does the line support it?</th></tr></thead><tbody>{check_rows([("Fourteen saves, after the fix", t1b), ("Ten new saves, after the fix", g2b), ("Part 3, the week", week)])}</tbody></table>
 <div class="find"><b>My finding.</b> Both no's landed on near picks: the same theme as a session, not what I taught. It never stopped a pick I taught. But every point I lost was on a post it <b>never picked</b>, and a check on picks cannot see those. So the check stays, and the misses go to gaps.md.</div>
 </section>
 
