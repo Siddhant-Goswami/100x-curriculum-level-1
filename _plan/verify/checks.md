@@ -75,6 +75,50 @@ Run by _plan/deploy.sh before and after every deploy. When someone reports a bug
 - open /#cap
 - see "Due Sun 21 Feb"
 
+## The capstone page leads to the PropAI problem, and problem 4 is not 100x's (22 Dec)
+- open /c8/module-3/capstone
+- see "One, the third, is our own"
+- don't see "100x has it too"
+- don't see "about to give up"
+- see "Which message in the group has the flat my client wants?"
+- open /c8/module-3/capstone/lost-in-the-group
+- see "Capstone problem 5 of 5"
+- see "PropAI"
+- open /c8/module-3/capstone/who-to-call
+- don't see "100x has it too"
+
+## The map and the calendar lead to the capstone, and all three give the 7 Feb date (22 Dec)
+- open /#cap
+- press "Code"
+- see "in someone's hands"
+- press "Open the capstone page"
+- see "One real problem. One agent."
+- see "Sun 7 Feb"
+- don't see "Masked data counts as real"
+- press "I did not hand in Assignment 2."
+- see "You can still build the capstone"
+- press "The data I would use is private."
+- see "Masked data counts as real"
+- open /c8/calendar
+- see "Put your agent in someone's hands"
+- don't see "From our list on 22 Dec"
+- press "Read the five problems"
+- see "One real problem. One agent."
+
+## A problem of your own goes through the self-check (22 Dec)
+- open /c8/module-3/capstone
+- see "Thu 14 Jan"
+- don't see "Check it before you lock it"
+- press "self-check"
+- see "Can your own problem carry a capstone?"
+- see "Not started"
+- press "picked it because it sounds good"
+- see "Your answer: Drop"
+- see "Your first red is check 1"
+- open /c8/calendar
+- press "Run the self-check"
+- see "Can your own problem carry a capstone?"
+
 ## Assignment 2 has all three parts and one deadline (12 Dec)
 - open /c8/module-2/lecture-16-deriving-harness-engineering/card
 - see "Set the test"
@@ -82,6 +126,7 @@ Run by _plan/deploy.sh before and after every deploy. When someone reports a bug
 - see "Copy my Assignment 2"
 - press "What if I miss Sun 20 Dec?"
 - see "You can still watch every Module 3 session"
+- see "you can still build the capstone"
 
 ## A learner writes a loop and gets to the first message (18 Dec)
 - open /c8/module-3/lecture-01-write-any-job-as-a-loop/build?new
