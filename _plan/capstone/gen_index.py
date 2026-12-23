@@ -67,7 +67,7 @@ def sec(n, title, body):
 
 S1 = '''<p>Until now, everything had a safety net. The analyst in the lectures was made up. The hackathon problems were ours. Your first proof started from your own life.</p>
 <p>The capstone is the first time the problem belongs to somebody else. At the end, a real person either uses what you built, or they do not.</p>
-<p>That is also what you came here for. We went back to all 204 of your North Stars. They sound very different, but they fall into four groups of about the same size:</p>
+<p>That is also what you came here for. We went back to all of your North Stars. They sound very different, but they fall into four groups of about the same size:</p>
 <ul>
   <li><b>My own business, with paying clients.</b> The largest group, a little over a quarter of you.</li>
   <li><b>A product that real people use.</b> About a quarter.</li>
@@ -232,7 +232,7 @@ PAGE = '''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capstone | 100xEngineers</title>
+<title>Final Capstone | 100xEngineers</title>
 <meta name="description" content="Cohort 8 capstone. Five real problems, one agent, one person who uses it. Why it counts for your North Star, which problem suits you, what you will have at the end and what to do this week.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,7 +255,7 @@ PAGE = '''<!DOCTYPE html>
 <details class="mtoc"><summary>Contents</summary><div class="l" id="mtoc"></div></details>
 <div class="hero">
   <p class="kick">Cohort 8 · Capstone · Both tracks</p>
-  <h1>One real problem. One agent. One person who uses it.</h1>
+  <h1>Final Capstone</h1>
   <p class="dek">Five months of practice end here. The five problems on this page are not exercises. Each one belongs to people who have it today.</p>
 </div>
 <div class="call"><p class="kick">The capstone in one line</p><p>Pick one of five real problems, build one agent for it, and get someone who is not you to use it for two weeks. You lock your problem by Thu 14 Jan. Your agent is in their hands by Sun 7 Feb. The capstone is due on Sun 21 Feb.</p></div>
