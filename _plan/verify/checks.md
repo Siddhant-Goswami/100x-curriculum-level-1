@@ -38,6 +38,24 @@ Run by _plan/deploy.sh before and after every deploy. When someone reports a bug
 - see "Led by"
 - don't see "Cohort 8"
 
+## The Cohort 9 calendar opens from its map, and both show the same dates (24 Dec)
+- open /c9
+- press "Calendar"
+- see "Cohort 9, day by day"
+- see "Fri 8 Jan"
+- see "Working with Audio in AI Video Models"
+- see "20 Dec to 7 Jan"
+- see "Class 1: What is worth building?"
+- see "Send Night"
+- see "7 to 22 Feb"
+- see "Fri 26 Feb"
+- see "Still without a date"
+- press "Mid-capstone project"
+- see "closes Module 1"
+- open /c9-map#D6
+- see "Working with Audio in AI Video Models"
+- see "Fri 8 Jan"
+
 ## Assignment 2 leads to the worked example (12 Dec)
 - open /c8/module-2/lecture-16-deriving-harness-engineering/card
 - press "Mine, on my real saved posts"
@@ -181,3 +199,25 @@ Run by _plan/deploy.sh before and after every deploy. When someone reports a bug
 - open /c8/module-3/lecture-02-build-a-small-agent/files/build-your-agent-coach/SKILL.md
 - see "Build Your Agent Coach"
 - see "Step 9 of 9"
+
+## The zoom map (beta) opens an idea on its exact line (25 Dec)
+- open /c8/map-beta#L10/s02
+- see "Supplying data to a system that predicts reduces hallucination."
+- see "Next:"
+
+## The zoom map (beta) finds an idea (25 Dec)
+- open /c8/map-beta
+- type "hallucination" in "Search the map"
+- see "concepts mention this"
+
+## The zoom map (beta) reopens a link to a practice set or bench (25 Dec)
+- open /c8/map-beta#L10~0
+- see "Your sheet is the data"
+- see "Open it"
+
+## The zoom map (beta) gives directions to an idea (25 Dec)
+- open /c8/map-beta#L13/s09
+- press "How do I get here?"
+- see "steps to"
+- press "Start"
+- see "Step 1 of"
